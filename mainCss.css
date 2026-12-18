@@ -969,6 +969,10 @@ a {
 
     transition:
         0.2s ease;
+
+    background: transparent;
+    font: inherit;
+    cursor: pointer;
 }
 
 .proyecto-boton:hover {
@@ -978,6 +982,64 @@ a {
 
     color:
         white;
+}
+
+.proyecto-dialog {
+    width: min(520px, calc(100% - 32px));
+    padding: 32px;
+    color: #e5e7eb;
+    background: #111827;
+    border: 1px solid rgba(103, 232, 249, 0.45);
+    border-radius: 12px;
+    box-shadow: 0 24px 80px rgba(0, 0, 0, 0.65);
+}
+
+.proyecto-dialog::backdrop {
+    background: rgba(3, 7, 18, 0.78);
+    backdrop-filter: blur(4px);
+}
+
+.proyecto-dialog h2 {
+    margin: 0 36px 12px 0;
+    color: #fff;
+}
+
+.proyecto-dialog p {
+    color: #aeb9c8;
+    line-height: 1.6;
+}
+
+.proyecto-dialog .dialog-etiqueta {
+    margin: 0 0 8px;
+    color: #67e8f9;
+    font-size: 12px;
+    letter-spacing: 0.12em;
+}
+
+.proyecto-dialog .dialog-tech {
+    color: #7dd3fc;
+}
+
+.dialog-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: 0;
+    color: #cbd5e1;
+    background: transparent;
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.dialog-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+}
+
+.proyecto-dialog [hidden] {
+    display: none;
 }
 
 /* css contacto */

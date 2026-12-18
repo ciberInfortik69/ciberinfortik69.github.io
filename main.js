@@ -112,3 +112,42 @@ function filtrarProyectos() {
     });
 
 }
+
+// Ficha emergente de cada proyecto
+const dialogoProyecto = document.querySelector("#proyecto-dialog");
+const botonesProyecto = document.querySelectorAll("[data-project-title]");
+const enlaceDescarga = document.querySelector("#dialog-download");
+let botonAnterior = null;
+
+function cerrarDialogo() {
+    dialogoProyecto.close();
+    botonAnterior?.focus();
+}
+
+botonesProyecto.forEach(boton => {
+    boton.addEventListener("click", () => {
+        botonAnterior = boton;
+        document.querySelector("#dialog-title").textContent = boton.dataset.projectTitle;
+        document.querySelector("#dialog-description").textContent = boton.dataset.projectDescription;
+        document.querySelector("#dialog-tech").textContent = boton.dataset.projectTech;
+
+        if (boton.dataset.projectFile) {
+            enlaceDescarga.href = boton.dataset.projectFile;
+            enlaceDescarga.textContent = boton.dataset.projectFileLabel || "Descargar";
+            enlaceDescarga.hidden = false;
+        } else {
+            enlaceDescarga.hidden = true;
+            enlaceDescarga.removeAttribute("href");
+        }
+
+        dialogoProyecto.showModal();
+    });
+});
+
+dialogoProyecto.querySelectorAll(".dialog-cerrar, .dialog-cerrar-secundario").forEach(boton => {
+    boton.addEventListener("click", cerrarDialogo);
+});
+
+dialogoProyecto.addEventListener("click", evento => {
+    if (evento.target === dialogoProyecto) cerrarDialogo();
+});
