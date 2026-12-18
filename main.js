@@ -115,7 +115,7 @@ function filtrarProyectos() {
 
 // Ficha emergente de cada proyecto
 const dialogoProyecto = document.querySelector("#proyecto-dialog");
-const botonesProyecto = document.querySelectorAll("[data-project-title]");
+const tarjetasProyecto = document.querySelectorAll(".proyecto[data-project-title]");
 const enlaceDescarga = document.querySelector("#dialog-download");
 let botonAnterior = null;
 
@@ -124,16 +124,15 @@ function cerrarDialogo() {
     botonAnterior?.focus();
 }
 
-botonesProyecto.forEach(boton => {
-    boton.addEventListener("click", () => {
-        botonAnterior = boton;
-        document.querySelector("#dialog-title").textContent = boton.dataset.projectTitle;
-        document.querySelector("#dialog-description").textContent = boton.dataset.projectDescription;
-        document.querySelector("#dialog-tech").textContent = boton.dataset.projectTech;
+function abrirFicha(tarjeta) {
+        botonAnterior = tarjeta;
+        document.querySelector("#dialog-title").textContent = tarjeta.dataset.projectTitle;
+        document.querySelector("#dialog-description").textContent = tarjeta.dataset.projectDescription;
+        document.querySelector("#dialog-tech").textContent = tarjeta.dataset.projectTech;
 
-        if (boton.dataset.projectFile) {
-            enlaceDescarga.href = boton.dataset.projectFile;
-            enlaceDescarga.textContent = boton.dataset.projectFileLabel || "Descargar";
+        if (tarjeta.dataset.projectFile) {
+            enlaceDescarga.href = tarjeta.dataset.projectFile;
+            enlaceDescarga.textContent = tarjeta.dataset.projectFileLabel || "Descargar";
             enlaceDescarga.hidden = false;
         } else {
             enlaceDescarga.hidden = true;
@@ -141,6 +140,15 @@ botonesProyecto.forEach(boton => {
         }
 
         dialogoProyecto.showModal();
+}
+
+tarjetasProyecto.forEach(tarjeta => {
+    tarjeta.addEventListener("click", () => abrirFicha(tarjeta));
+    tarjeta.addEventListener("keydown", evento => {
+        if (evento.key === "Enter" || evento.key === " ") {
+            evento.preventDefault();
+            abrirFicha(tarjeta);
+        }
     });
 });
 
